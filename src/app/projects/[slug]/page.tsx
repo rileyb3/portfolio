@@ -63,6 +63,7 @@ export default function ProjectPage({
               title={project.title}
               image={project.image!}
               showcase={project.heroLayout === "showcase"}
+              appStoreUrl={project.appStoreUrl}
               categoryHref={`/${project.categoryId}`}
               categoryLabel={project.tagLabel ?? project.categoryLabel}
               year={project.year}

@@ -15,6 +15,7 @@ export default function SplitHero({
   title,
   image,
   showcase = false,
+  appStoreUrl,
   categoryHref,
   categoryLabel,
   year,
@@ -24,6 +25,8 @@ export default function SplitHero({
   image: string;
   // Title block above, image beneath at its natural shape and wide.
   showcase?: boolean;
+  // Shown as a button under the title row in the showcase layout.
+  appStoreUrl?: string;
   categoryHref: string;
   categoryLabel: string;
   year?: string;
@@ -59,6 +62,17 @@ export default function SplitHero({
               </ul>
             )}
           </div>
+          {appStoreUrl && (
+            <a
+              href={appStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-accent3 px-6 py-3 text-base font-semibold text-ink transition hover:brightness-110"
+            >
+              <span>View on the App Store</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <div className="mt-8 overflow-hidden rounded-2xl sm:mt-10">
             <ExpandableImage
               src={image}

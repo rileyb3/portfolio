@@ -633,298 +633,12 @@ Deno.serve(async (req) => {
       },
     ],
     // Rendered in the order given — see CategorySection, no separate
-    // sort applied. Ordered newest-first by hand: VMM and AllTrees (both
-    // 2026), then Route Design (ongoing — three gyms, present tense in
+    // sort applied. Ordered by hand: AllTrees leads (it's on the App Store),
+    // then VMM (2026), then Route Design (ongoing — three gyms, present tense in
     // the copy), Pete the Snail (2023, same year as the Play entry), and
     // Interior Design (2022). Keep new entries in that order rather than
     // appending, since nothing here sorts for you.
     projects: [
-      {
-        // Sequel to the VMM branding page below, which ends on "Next up:
-        // a refresh of VMM's website." Separate project rather than a
-        // section there: different problem, different research.
-        //
-        // Everything here is Riley's own account of the work or is
-        // verifiable from the old and new sites. An earlier scaffold of
-        // this page invented a five-phase Discover/Define/Design/Build/
-        // Launch methodology with stakeholder interviews and grayscale
-        // wireframes — none of which happened — and it has been removed.
-        title: "Voices Meet Minds Website Redesign",
-        description:
-          "Restructuring a mental health nonprofit's site around what a first-time visitor actually needs — mission first, stories second, and a way in that isn't nine equal buttons.",
-        tagLabel: "UI/UX",
-        year: "2026",
-        slug: "vmm-website",
-        featured: true,
-        heroImageFirst: true,
-        image: "/projects/vmm-website/home-hero.jpg",
-        tags: ["UI/UX", "Information Architecture", "Content Strategy", "Wix"],
-        meta: [
-          { label: "Timeline", values: ["September 2026", "2 weeks"] },
-          { label: "Role", values: ["Solo designer"] },
-          { label: "Tools", values: ["Wix"] },
-        ],
-        body: [
-          {
-            type: "text",
-            text: "Voices Meet Minds is a mental health nonprofit built on storytelling. The writing is the organization's whole asset; the site around it was burying it. I redesigned it as a board member rather than an outside contractor, which meant taking my own restructure back to the board for approval.",
-          },
-          {
-            type: "cards",
-            label: "What was wrong",
-            leadWith: "subtitle",
-            items: [
-              {
-                title: "Nine flat nav items",
-                subtitle: "Information architecture",
-                text: "Nine, all equal weight, no hierarchy — and duplicated again in a hamburger above.",
-              },
-              {
-                title: "Three story sections that read as one",
-                subtitle: "Content model",
-                text: "Three different things, presented identically — back-to-back card rows under matching \"View Stories\" buttons.",
-              },
-              {
-                title: "No orientation before the hard part",
-                subtitle: "Homepage",
-                text: "The mission paragraph sat near the bottom. Personal writing came first, with nothing above it saying who VMM is.",
-              },
-              {
-                title: "Donate buried in the row",
-                subtitle: "Conversion",
-                text: "A button among eight, styled like the rest.",
-              },
-            ],
-          },
-
-          {
-            type: "problem-solution",
-            label: "Navigation",
-            problem: {
-              text: "Nine destinations, all equal weight — plus a hamburger repeating them.",
-              images: [{ src: "/projects/vmm-website/before-menu.jpg", ratio: 1800 / 305 }],
-            },
-            solution: {
-              text: "Four, with the writing categories nested under Stories. Donate gets its own button.",
-              images: [
-                { src: "/projects/vmm-website/after-menu.jpg", ratio: 1800 / 122 },
-                { src: "/projects/vmm-website/nav-structure.jpg", ratio: 672 / 1076 },
-              ],
-            },
-          },
-
-          {
-            type: "problem-solution",
-            label: "The Homepage",
-            problem: {
-              text: "A logo, and nothing saying what this is.",
-              images: [{ src: "/projects/vmm-website/before-home.jpg", ratio: 1800 / 1016 }],
-            },
-            solution: {
-              text: "What VMM is, what it stands for, and one way in — then the three things you can actually do, then the mission.",
-              images: [
-                { src: "/projects/vmm-website/home-hero.jpg", ratio: 1800 / 890 },
-                { src: "/projects/vmm-website/home-lets-talk.jpg", ratio: 1800 / 835 },
-                { src: "/projects/vmm-website/home-who-we-are.jpg", ratio: 1800 / 826 },
-              ],
-            },
-          },
-
-          {
-            type: "problem-solution",
-            label: "Stories",
-            problem: {
-              text: "Three different things, stacked back to back under matching \"View Stories\" buttons.",
-              images: [
-                {
-                  src: "/projects/vmm-website/before-stories-scroll.jpg",
-                  ratio: 1800 / 1841,
-                  scrollHeight: 560,
-                },
-              ],
-            },
-            solution: {
-              text: "One page. Each featured read carries its category, and Browse By Category explains each in a line — the sentence the old nav never had.",
-              images: [
-                {
-                  // The three separate captures of the new Stories page
-                  // stitched back into the one continuous page they came
-                  // from, so the after can be scrolled exactly like the
-                  // before it is answering.
-                  src: "/projects/vmm-website/after-stories-scroll.jpg",
-                  ratio: 1800 / 1984,
-                  scrollHeight: 560,
-                },
-              ],
-            },
-          },
-
-          {
-            type: "beat",
-            kicker: "Where It Stands",
-            heading: "Designed, approved, and live on Wix.",
-            text: "Rebuilt in place, so nothing about it depends on me being around to maintain it.",
-          },
-        ],
-        link: "/projects/voices-meet-minds",
-        linkLabel: "see other VMM branding work",
-      },
-      {
-        title: "Voices Meet Minds Branding",
-        description:
-          "A caterpillar mascot for Voices Meet Minds' newsletter, part of a branding and website refresh I'm leading for the org.",
-        year: "2026",
-        // Vertical-story layout — card.jpg (the finished mascot) opens
-        // full-bleed with no text on it and a bouncing down-arrow cue
-        // (see heroImageFirst + the ChevronDown in page.tsx), then title/
-        // tags, then every section below uses the same StoryBeat kicker+
-        // heading typography (no more mixing that with the old small-caps
-        // `heading` block type — that inconsistency was the actual bug in
-        // the first pass, not a rendering failure).
-        //
-        // The finished character (card.jpg / mascot.jpg) only appears at
-        // the very top and in the closing "Result" beat — iteration-4,
-        // which is essentially the final design, is deliberately left out
-        // of the mid-page grid so it doesn't show up a third time.
-        //
-        // TODO(riley): no TIME/TOOLS/ROLE meta row yet — didn't want to
-        // guess at facts. Give me those three and it's a one-line add via
-        // the `meta` field above.
-        heroImageFirst: true,
-        body: [
-          {
-            type: "text",
-            text: "Voices Meet Minds (VMM) is an organization focused on community building, storytelling and education of mental health topics. I'm leading a branding and website refresh for them — this is the first piece: a caterpillar mascot for their newsletter.",
-          },
-          {
-            type: "beat",
-            kicker: "The Task",
-            heading: "Create a caterpillar mascot for their newsletter.",
-          },
-          {
-            type: "beat",
-            kicker: "The Approach",
-            heading:
-              "VMM's existing mark is a butterfly. A caterpillar is the same creature, one stage earlier — staying on brand.",
-            image: "/projects/voices-meet-minds/logo.png",
-            imageRatio: 2332 / 1118,
-          },
-          {
-            type: "beat",
-            kicker: "The Research",
-            heading:
-              "I gathered reference across mascot styles and real caterpillar anatomy to nail down the shape, face, and personality.",
-          },
-          {
-            type: "image-pile",
-            images: [
-              "/projects/voices-meet-minds/research/ref-vmm-badge.png",
-              "/projects/voices-meet-minds/research/ref-leaf-caterpillar-eye-study.png",
-              "/projects/voices-meet-minds/research/ref-swallowtail-osmeterium.png",
-              "/projects/voices-meet-minds/research/ref-clipart-flat.png",
-              "/projects/voices-meet-minds/research/ref-3d-character.png",
-              "/projects/voices-meet-minds/research/ref-very-hungry-caterpillar.png",
-              "/projects/voices-meet-minds/research/ref-cartoon-round-antennae.png",
-              "/projects/voices-meet-minds/research/ref-clipart-googly-eyes.png",
-            ],
-          },
-          {
-            type: "beat",
-            kicker: "The Ideation",
-            heading:
-              "From that reference, a full page of quick Procreate sketches to find the right silhouette before touching Figma.",
-          },
-          {
-            type: "full-image",
-            image: "/projects/voices-meet-minds/ideation/procreate-sketches.jpg",
-          },
-          {
-            type: "beat",
-            kicker: "The Iterations",
-            heading:
-              "Body segments, feet, resting pose, and face — I tested each decision through several passes in Figma before locking in the final character.",
-          },
-          {
-            type: "images",
-            images: [
-              "/projects/voices-meet-minds/iteration-1.png",
-              "/projects/voices-meet-minds/iteration-2.png",
-              "/projects/voices-meet-minds/iteration-3.png",
-            ],
-          },
-          {
-            // Autoplaying GIF, not a <video> — a GIF just plays on its own
-            // as a plain image with zero JS/controls, which is simpler and
-            // more reliable than fighting browser autoplay-with-sound
-            // restrictions on a real <video> element. Trimmed to the 5
-            // seconds (10s-15s) of the original recording that's actually
-            // worth looping.
-            type: "full-image",
-            image: "/projects/voices-meet-minds/process/figma-edit.gif",
-          },
-          {
-            type: "beat",
-            kicker: "The Result",
-            heading:
-              "A friendly, on-brand mascot, ready for VMM's newsletter.",
-            image: "/projects/voices-meet-minds/mascot.jpg",
-            imageRatio: 678 / 640,
-          },
-
-          // ---- In use -------------------------------------------------
-          // What the org did with him. Captions and claims are limited to
-          // what is legible in the images themselves.
-          {
-            type: "beat",
-            kicker: "In Use",
-            heading:
-              "He's introduced in the August 2026 issue of Metamorphosis, VMM's newsletter.",
-          },
-          {
-            type: "full-image",
-            image: "/projects/voices-meet-minds/mockups/mockup-newsletter.jpg",
-          },
-          {
-            type: "beat",
-            kicker: "The Naming Call",
-            heading:
-              "VMM's posts introduce him to the community and ask for a name.",
-          },
-          {
-            type: "image-row",
-            ratio: 1080 / 1350,
-            images: [
-              "/projects/voices-meet-minds/mockups/mockup-naming-camp.jpg",
-              "/projects/voices-meet-minds/mockups/mockup-naming-paint.jpg",
-            ],
-          },
-          {
-            type: "beat",
-            kicker: "What's Next",
-            heading: "A refresh of VMM's website.",
-          },
-        ],
-        tags: ["Branding", "Character Design", "Mascot Design"],
-        // Return leg of the VMM pair. Both sit under Design, so the link
-        // renderer omits the discipline pill (it would read "Go to
-        // Design" while you're already on a Design page).
-        link: "/projects/vmm-website",
-        linkLabel: "see other VMM branding work",
-        // The cover is one of VMM's own mascot-announcement posts (the
-        // starry-night polaroid), opened beside the title via the split
-        // hero. card.jpg, the padded 16:9 character art that used to be
-        // the cover, is now unused — the finished character still appears
-        // in "The Result" below. The green colourway is the final pick;
-        // the blue one (mascot-final-blue.png, card-final-blue.jpg) was
-        // tried and dropped, and those files are unused too.
-        image: "/projects/voices-meet-minds/mockups/mockup-naming-night.jpg",
-        // The cover is a 4:5 poster, which object-cover would crop to a
-        // meaningless band in a wide card. This is the same poster whole,
-        // on a blurred copy of itself.
-        cardImage: "/projects/voices-meet-minds/mockups/card-mockup.jpg",
-        slug: "voices-meet-minds",
-        heroLayout: "split",
-      },
       {
         // Renamed from "UI/UX Design" — this now has its own slug and its
         // own write-up (the design/UI perspective), separate from the app
@@ -1213,6 +927,292 @@ Deno.serve(async (req) => {
         // pages tell the same project from two different angles.
         link: "/projects/alltrees",
         linkLabel: "view this project from another perspective",
+      },
+      {
+        // Sequel to the VMM branding page below, which ends on "Next up:
+        // a refresh of VMM's website." Separate project rather than a
+        // section there: different problem, different research.
+        //
+        // Everything here is Riley's own account of the work or is
+        // verifiable from the old and new sites. An earlier scaffold of
+        // this page invented a five-phase Discover/Define/Design/Build/
+        // Launch methodology with stakeholder interviews and grayscale
+        // wireframes — none of which happened — and it has been removed.
+        title: "Voices Meet Minds Website Redesign",
+        description:
+          "Restructuring a mental health nonprofit's site around what a first-time visitor actually needs — mission first, stories second, and a way in that isn't nine equal buttons.",
+        tagLabel: "UI/UX",
+        year: "2026",
+        slug: "vmm-website",
+        featured: true,
+        heroImageFirst: true,
+        image: "/projects/vmm-website/home-hero.jpg",
+        tags: ["UI/UX", "Information Architecture", "Content Strategy", "Wix"],
+        meta: [
+          { label: "Timeline", values: ["September 2026", "2 weeks"] },
+          { label: "Role", values: ["Solo designer"] },
+          { label: "Tools", values: ["Wix"] },
+        ],
+        body: [
+          {
+            type: "text",
+            text: "Voices Meet Minds is a mental health nonprofit built on storytelling. The writing is the organization's whole asset; the site around it was burying it. I redesigned it as a board member rather than an outside contractor, which meant taking my own restructure back to the board for approval.",
+          },
+          {
+            type: "cards",
+            label: "What was wrong",
+            leadWith: "subtitle",
+            items: [
+              {
+                title: "Nine flat nav items",
+                subtitle: "Information architecture",
+                text: "Nine, all equal weight, no hierarchy — and duplicated again in a hamburger above.",
+              },
+              {
+                title: "Three story sections that read as one",
+                subtitle: "Content model",
+                text: "Three different things, presented identically — back-to-back card rows under matching \"View Stories\" buttons.",
+              },
+              {
+                title: "No orientation before the hard part",
+                subtitle: "Homepage",
+                text: "The mission paragraph sat near the bottom. Personal writing came first, with nothing above it saying who VMM is.",
+              },
+              {
+                title: "Donate buried in the row",
+                subtitle: "Conversion",
+                text: "A button among eight, styled like the rest.",
+              },
+            ],
+          },
+
+          {
+            type: "problem-solution",
+            label: "Navigation",
+            problem: {
+              text: "Nine destinations, all equal weight — plus a hamburger repeating them.",
+              images: [{ src: "/projects/vmm-website/before-menu.jpg", ratio: 1800 / 305 }],
+            },
+            solution: {
+              text: "Four, with the writing categories nested under Stories. Donate gets its own button.",
+              images: [
+                { src: "/projects/vmm-website/after-menu.jpg", ratio: 1800 / 122 },
+                { src: "/projects/vmm-website/nav-structure.jpg", ratio: 672 / 1076 },
+              ],
+            },
+          },
+
+          {
+            type: "problem-solution",
+            label: "The Homepage",
+            problem: {
+              text: "A logo, and nothing saying what this is.",
+              images: [{ src: "/projects/vmm-website/before-home.jpg", ratio: 1800 / 1016 }],
+            },
+            solution: {
+              text: "What VMM is, what it stands for, and one way in — then the three things you can actually do, then the mission.",
+              images: [
+                { src: "/projects/vmm-website/home-hero.jpg", ratio: 1800 / 890 },
+                { src: "/projects/vmm-website/home-lets-talk.jpg", ratio: 1800 / 835 },
+                { src: "/projects/vmm-website/home-who-we-are.jpg", ratio: 1800 / 826 },
+              ],
+            },
+          },
+
+          {
+            type: "problem-solution",
+            label: "Stories",
+            problem: {
+              text: "Three different things, stacked back to back under matching \"View Stories\" buttons.",
+              images: [
+                {
+                  src: "/projects/vmm-website/before-stories-scroll.jpg",
+                  ratio: 1800 / 1841,
+                  scrollHeight: 560,
+                },
+              ],
+            },
+            solution: {
+              text: "One page. Each featured read carries its category, and Browse By Category explains each in a line — the sentence the old nav never had.",
+              images: [
+                {
+                  // The three separate captures of the new Stories page
+                  // stitched back into the one continuous page they came
+                  // from, so the after can be scrolled exactly like the
+                  // before it is answering.
+                  src: "/projects/vmm-website/after-stories-scroll.jpg",
+                  ratio: 1800 / 1984,
+                  scrollHeight: 560,
+                },
+              ],
+            },
+          },
+
+          {
+            type: "beat",
+            kicker: "Where It Stands",
+            heading: "Designed, approved, and live on Wix.",
+            text: "Rebuilt in place, so nothing about it depends on me being around to maintain it.",
+          },
+        ],
+        link: "/projects/voices-meet-minds",
+        linkLabel: "see other VMM branding work",
+      },
+      {
+        title: "Voices Meet Minds Branding",
+        description:
+          "A caterpillar mascot for Voices Meet Minds' newsletter, part of a branding and website refresh I'm leading for the org.",
+        year: "2026",
+        // Vertical-story layout — card.jpg (the finished mascot) opens
+        // full-bleed with no text on it and a bouncing down-arrow cue
+        // (see heroImageFirst + the ChevronDown in page.tsx), then title/
+        // tags, then every section below uses the same StoryBeat kicker+
+        // heading typography (no more mixing that with the old small-caps
+        // `heading` block type — that inconsistency was the actual bug in
+        // the first pass, not a rendering failure).
+        //
+        // The finished character (card.jpg / mascot.jpg) only appears at
+        // the very top and in the closing "Result" beat — iteration-4,
+        // which is essentially the final design, is deliberately left out
+        // of the mid-page grid so it doesn't show up a third time.
+        //
+        // TODO(riley): no TIME/TOOLS/ROLE meta row yet — didn't want to
+        // guess at facts. Give me those three and it's a one-line add via
+        // the `meta` field above.
+        heroImageFirst: true,
+        body: [
+          {
+            type: "text",
+            text: "Voices Meet Minds (VMM) is an organization focused on community building, storytelling and education of mental health topics. I'm leading a branding and website refresh for them — this is the first piece: a caterpillar mascot for their newsletter.",
+          },
+          {
+            type: "beat",
+            kicker: "The Task",
+            heading: "Create a caterpillar mascot for their newsletter.",
+          },
+          {
+            type: "beat",
+            kicker: "The Approach",
+            heading:
+              "VMM's existing mark is a butterfly. A caterpillar is the same creature, one stage earlier — staying on brand.",
+            image: "/projects/voices-meet-minds/logo.png",
+            imageRatio: 2332 / 1118,
+          },
+          {
+            type: "beat",
+            kicker: "The Research",
+            heading:
+              "I gathered reference across mascot styles and real caterpillar anatomy to nail down the shape, face, and personality.",
+          },
+          {
+            type: "image-pile",
+            images: [
+              "/projects/voices-meet-minds/research/ref-vmm-badge.png",
+              "/projects/voices-meet-minds/research/ref-leaf-caterpillar-eye-study.png",
+              "/projects/voices-meet-minds/research/ref-swallowtail-osmeterium.png",
+              "/projects/voices-meet-minds/research/ref-clipart-flat.png",
+              "/projects/voices-meet-minds/research/ref-3d-character.png",
+              "/projects/voices-meet-minds/research/ref-very-hungry-caterpillar.png",
+              "/projects/voices-meet-minds/research/ref-cartoon-round-antennae.png",
+              "/projects/voices-meet-minds/research/ref-clipart-googly-eyes.png",
+            ],
+          },
+          {
+            type: "beat",
+            kicker: "The Ideation",
+            heading:
+              "From that reference, a full page of quick Procreate sketches to find the right silhouette before touching Figma.",
+          },
+          {
+            type: "full-image",
+            image: "/projects/voices-meet-minds/ideation/procreate-sketches.jpg",
+          },
+          {
+            type: "beat",
+            kicker: "The Iterations",
+            heading:
+              "Body segments, feet, resting pose, and face — I tested each decision through several passes in Figma before locking in the final character.",
+          },
+          {
+            type: "images",
+            images: [
+              "/projects/voices-meet-minds/iteration-1.png",
+              "/projects/voices-meet-minds/iteration-2.png",
+              "/projects/voices-meet-minds/iteration-3.png",
+            ],
+          },
+          {
+            // Autoplaying GIF, not a <video> — a GIF just plays on its own
+            // as a plain image with zero JS/controls, which is simpler and
+            // more reliable than fighting browser autoplay-with-sound
+            // restrictions on a real <video> element. Trimmed to the 5
+            // seconds (10s-15s) of the original recording that's actually
+            // worth looping.
+            type: "full-image",
+            image: "/projects/voices-meet-minds/process/figma-edit.gif",
+          },
+          {
+            type: "beat",
+            kicker: "The Result",
+            heading:
+              "A friendly, on-brand mascot, ready for VMM's newsletter.",
+            image: "/projects/voices-meet-minds/mascot.jpg",
+            imageRatio: 678 / 640,
+          },
+
+          // ---- In use -------------------------------------------------
+          // What the org did with him. Captions and claims are limited to
+          // what is legible in the images themselves.
+          {
+            type: "beat",
+            kicker: "In Use",
+            heading:
+              "He's introduced in the August 2026 issue of Metamorphosis, VMM's newsletter.",
+          },
+          {
+            type: "full-image",
+            image: "/projects/voices-meet-minds/mockups/mockup-newsletter.jpg",
+          },
+          {
+            type: "beat",
+            kicker: "The Naming Call",
+            heading:
+              "VMM's posts introduce him to the community and ask for a name.",
+          },
+          {
+            type: "image-row",
+            ratio: 1080 / 1350,
+            images: [
+              "/projects/voices-meet-minds/mockups/mockup-naming-camp.jpg",
+              "/projects/voices-meet-minds/mockups/mockup-naming-paint.jpg",
+            ],
+          },
+          {
+            type: "beat",
+            kicker: "What's Next",
+            heading: "A refresh of VMM's website.",
+          },
+        ],
+        tags: ["Branding", "Character Design", "Mascot Design"],
+        // Return leg of the VMM pair. Both sit under Design, so the link
+        // renderer omits the discipline pill (it would read "Go to
+        // Design" while you're already on a Design page).
+        link: "/projects/vmm-website",
+        linkLabel: "see other VMM branding work",
+        // The cover is one of VMM's own mascot-announcement posts (the
+        // starry-night polaroid), opened beside the title via the split
+        // hero. card.jpg, the padded 16:9 character art that used to be
+        // the cover, is now unused — the finished character still appears
+        // in "The Result" below. The green colourway is the final pick;
+        // the blue one (mascot-final-blue.png, card-final-blue.jpg) was
+        // tried and dropped, and those files are unused too.
+        image: "/projects/voices-meet-minds/mockups/mockup-naming-night.jpg",
+        // The cover is a 4:5 poster, which object-cover would crop to a
+        // meaningless band in a wide card. This is the same poster whole,
+        // on a blurred copy of itself.
+        cardImage: "/projects/voices-meet-minds/mockups/card-mockup.jpg",
+        slug: "voices-meet-minds",
+        heroLayout: "split",
       },
       {
         // Own slug and write-up, separate from the Routesetting page
