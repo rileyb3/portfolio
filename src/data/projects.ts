@@ -6,6 +6,10 @@ export type Project = {
   // Optional override for the "View project →" link text on the detail
   // page — e.g. "View publication" for a paper instead of a live app.
   linkLabel?: string;
+  // App Store listing for a shipped iOS app. Renders as a "Download on the
+  // App Store" button on the project page, separate from `link`, which the
+  // AllTrees pair already uses for the Design <-> Build cross-link.
+  appStoreUrl?: string;
   // Mark your best 1–2 pieces per discipline as featured — those are the
   // only ones that show up on the homepage. Everything else only shows up
   // once someone clicks into that discipline's own page.
@@ -277,7 +281,7 @@ export const categories: Category[] = [
       {
         title: "AllTrees",
         description:
-          "Think Mountain Project, but for trees. A community map where climbers discover, log, and review climbable trees — currently in second-round beta.",
+          "Think Mountain Project, but for trees. A community map where climbers discover, log, and review climbable trees — now live on the App Store.",
         tagLabel: "iOS Build",
         featured: true,
         waveGroup: "alltrees",
@@ -348,8 +352,8 @@ export const categories: Category[] = [
             type: "beat",
             kicker: "The Result",
             heading:
-              "Now in second-round beta — the map, tree pages, ascent logging, search, profiles, and sharing are all built and live.",
-            text: "First-round beta feedback already shaped several fixes; second-round beta is running now on iOS, with an Android build going out to testers.",
+              "Now on the App Store — the map, tree pages, ascent logging, search, profiles, and sharing are all built and live.",
+            text: "Two rounds of beta testing shaped the fixes that shipped before release. AllTrees is available to download on iOS.",
           },
         ],
         tags: [
@@ -364,6 +368,7 @@ export const categories: Category[] = [
         ],
         year: "2026",
         slug: "alltrees",
+        appStoreUrl: "https://apps.apple.com/app/alltrees/id6788578674",
         heroLayout: "showcase",
         // The composed three-phone shot opens the page and is also the
         // card cover, so the project reads the same everywhere.
@@ -930,6 +935,7 @@ Deno.serve(async (req) => {
           "The interface behind AllTrees, designed in Figma before any code was written.",
         tags: ["UI/UX"],
         slug: "alltrees-design",
+        appStoreUrl: "https://apps.apple.com/app/alltrees/id6788578674",
         heroLayout: "showcase",
         cardImage: "/projects/alltrees/alltrees-card.jpg",
         // Same waveGroup as the Build entry — the sea still recognizes
@@ -979,7 +985,7 @@ Deno.serve(async (req) => {
             type: "timeline",
             kicker: "Project Timeline",
             heading:
-              "Six months, from a voice note after a climbing competition to a second beta.",
+              "Six months, from a voice note after a climbing competition to two betas and an App Store release.",
             phases: [
               { label: "Ideation", span: 2, note: "April 2026" },
               { label: "Resource Research", span: 2, note: "May 2026" },
@@ -1169,14 +1175,37 @@ Deno.serve(async (req) => {
           // ---- Beta two / where it stands ----------------------------
           {
             type: "beat",
-            kicker: "Beta Two — Running Now",
+            kicker: "Beta Two",
             heading:
-              "The second round isn't testing whether it works. It's testing whether the map fills up.",
-            text: "25 testers, and 100 trees on the map by the end of it — a number instead of a feeling. The measure that matters is whether pins appear in places I've never been, which is the only evidence this works as a community map and not as my personal tree diary.",
+              "The second round wasn't testing whether it works. It was testing whether the map fills up.",
+            text: "The target was 25 testers, and 100 trees on the map by the end of it — a number instead of a feeling. The measure that mattered was whether pins appeared in places I've never been, which is the only evidence this works as a community map and not as my personal tree diary.",
+          },
+          {
+            type: "cards",
+            label: "What round two produced",
+            columns: 2,
+            items: [
+              {
+                title: "27 users",
+                subtitle: "Target: 25",
+                text: "Past the recruiting goal, with enough testers that a problem reported more than once could be treated as a pattern.",
+              },
+              {
+                title: "78 trees on the map",
+                subtitle: "Target: 100",
+                text: "Short of the goal, at 78% of the target. The map filled most of the way during the round.",
+              },
+            ],
+          },
+          {
+            type: "beat",
+            kicker: "Launch",
+            heading: "Now on the App Store.",
+            text: "After two beta rounds, AllTrees is live on iOS and available to download.",
           },
           {
             type: "text-with-image",
-            text: "Built on iOS with an Android build going to testers, plus a landing site at alltrees.app that carries the deep links so a shared tree opens straight in the app.",
+            text: "Alongside the app there is a landing site at alltrees.app that carries the deep links, so a shared tree opens straight in the app.",
             image: "/projects/alltrees-design/website.jpg",
           },
         ],

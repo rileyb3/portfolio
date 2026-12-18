@@ -506,6 +506,20 @@ export default function ProjectPage({
             </RevealOnScroll>
           )}
 
+          {project.appStoreUrl && (
+            <div>
+              <a
+                href={project.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex flex-wrap items-center gap-2.5 rounded-full bg-accent3 px-6 py-3 text-base font-semibold text-ink transition hover:brightness-110"
+              >
+                <span>Download on the App Store</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+
           {project.link &&
             project.link !== "#" &&
             (() => {
