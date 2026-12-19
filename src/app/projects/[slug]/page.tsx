@@ -218,6 +218,26 @@ export default function ProjectPage({
                     </RevealOnScroll>
                   );
                 }
+                if (block.type === "poem") {
+                  // One element per line so a line too long for a narrow
+                  // screen wraps with a hanging indent and still reads as
+                  // one line of the poem, not as a new one.
+                  return (
+                    <RevealOnScroll key={i} className="py-6 sm:py-10">
+                      <div className="mx-auto max-w-2xl font-poem text-xl leading-[1.75] text-paper sm:text-2xl sm:leading-[1.8]">
+                        {block.text.split("\n\n").map((stanza, j) => (
+                          <div key={j} className="[&:not(:first-child)]:mt-8">
+                            {stanza.split("\n").map((line, k) => (
+                              <span key={k} className="block pl-6 -indent-6">
+                                {line}
+                              </span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </RevealOnScroll>
+                  );
+                }
                 if (block.type === "text") {
                   return (
                     <RevealOnScroll

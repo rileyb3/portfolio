@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { Manrope, Space_Grotesk, EB_Garamond } from "next/font/google";
 import Header from "@/components/Header";
 import "./globals.css";
 
@@ -16,6 +16,12 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: "700",
   variable: "--font-display",
+});
+
+// Serif for poems (see the "poem" block type in projects.ts).
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  variable: "--font-poem",
 });
 
 // Deploy test — confirming the GitHub -> Vercel webhook is delivering
@@ -48,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${spaceGrotesk.variable} ${ebGaramond.variable}`}>
       <body className="font-sans antialiased">
         <Header />
         {children}

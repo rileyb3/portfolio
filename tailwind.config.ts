@@ -25,6 +25,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "serif"], // name only
+        poem: ["var(--font-poem)", "Georgia", "serif"],
       },
     },
   },

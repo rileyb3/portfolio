@@ -44,6 +44,9 @@ export type Project = {
   // elsewhere (category page, homepage).
   body?: Array<
     | { type: "text"; text: string }
+    // A poem, set in EB Garamond with its line breaks kept exactly as
+    // written (one line per \n, blank line between stanzas).
+    | { type: "poem"; text: string }
     | { type: "images"; images: string[] }
     // Text and a single image side by side (image on the right, text
     // filling the remaining width) on sm+ screens; stacks image-above-
@@ -1808,11 +1811,43 @@ private void UpdateLineRenderer() {
         description:
           "A prize-winning poem about illness, published in Laurel Moon.",
         tags: ["Poetry"],
-        link: "https://www.laurelmoonmag.com/riley-byers-in-which-illness-is-a-dull-thing-with-feathers",
-        linkLabel: "Read the full piece on Laurel Moon",
+        // The poem now lives on this page in full. Laurel Moon's page is
+        // down; if it comes back, restore:
+        //   link: "https://www.laurelmoonmag.com/riley-byers-in-which-illness-is-a-dull-thing-with-feathers",
+        //   linkLabel: "Read it on Laurel Moon",
         tagLabel: "Poetry",
         featured: true,
         year: "2023",
+        body: [
+          {
+            type: "text",
+            text: "A prize-winning poem, first published in Laurel Moon.",
+          },
+          {
+            type: "poem",
+            text: `it lies in an empty street
+the pine trees become people and then trees again
+someone is crying.
+the dull red thing with feathers
+sees only presence and absence and presence
+nothing changes.
+the stars are bright and empty
+the dark
+or at other times the light,
+even the air is empty,
+thoughtless
+the bird remains in the street
+wanting nothing
+Knowing, nothing.
+the quiet is everywhere
+Its chest remembers something of the sky
+A desperate flapping, flapping–
+but the bird wants nothing
+Its feathers are dull and red
+And there are hundreds–thousands–hundred thousands of them
+Soundless`,
+          },
+        ],
       },
       {
         title: "Achieving Godhood",
